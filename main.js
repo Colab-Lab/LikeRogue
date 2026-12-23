@@ -4,6 +4,8 @@ import { initialize_player, handle_player_input } from "./player.js";
 
 import { check_adjacency, find_possible_moves } from "./collision.js";
 
+import { has_line_of_sight } from "./LOS.js";
+
 //import { find_possible_moves } from "./collision.js";
 
 let map_data = generate_whole_map();
@@ -20,21 +22,29 @@ function display_dungeon() {
 
         for (let column = 0; column < map_data.dungeon[row].length; column++) {
 
-            if (row === player.player_row && column === player.player_column) {
+            let visible = has_line_of_sight(
+                map_data.dungeon,
+                player.player_column,
+                player.player_row,
+                column,
+                row
+            );
+
+            if (!visible) {
+                dungeon_display += " ";
+
+            } else if (row === player.player_row && column === player.player_column) {
                 dungeon_display += "@";
+
             } else if (map_data.dungeon[row][column] === "#") {
-                // Handle wall
-                if (is_wall_visible(map_data.dungeon, row, column)) {
-                    dungeon_display += '<span class="wall">#</span>';
-                } else {
-                    dungeon_display += " ";
-                }
-                } else if (map_data.dungeon[row][column] === "+" ||
-                    map_data.dungeon[row][column] === ",") {
-                        dungeon_display += '<span class="door">' +
-                        map_data.dungeon[row][column] + '</span>';
-                } else {
-                // Handle non-wall tile
+                dungeon_display += '<span class="wall">#</span>';
+
+            } else if (map_data.dungeon[row][column] === "+" ||
+                map_data.dungeon[row][column] === ",") {
+                dungeon_display += '<span class="door">' +
+                    map_data.dungeon[row][column] + '</span>';
+
+            } else {
                 dungeon_display += map_data.dungeon[row][column];
             }
         }
