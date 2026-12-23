@@ -1,3 +1,5 @@
+// main.js
+
 import { generate_whole_map } from "./dungeon_gen.js";
 
 import { initialize_player, handle_player_input } from "./player.js";
@@ -6,6 +8,8 @@ import { check_adjacency, find_possible_moves } from "./collision.js";
 
 import { has_line_of_sight } from "./LOS.js";
 
+import { Goblin } from "./monsters.js";
+
 //import { find_possible_moves } from "./collision.js";
 
 let map_data = generate_whole_map();
@@ -13,7 +17,25 @@ let map_data = generate_whole_map();
 let memory_map = map_data.dungeon.map(row => row.map(() => null));
 
 let player = initialize_player(map_data.up_stair_pos);
-handle_player_input(player, map_data.dungeon, display_dungeon);
+
+let goblin = new Goblin(map_data.dungeon, player);
+
+function advance_turn() {
+    goblin.take_turn(map_data.dungeon);
+    display_dungeon();
+}
+
+function is_goblin_visible() {
+    return has_line_of_sight(
+        map_data.dungeon,
+        player.player_column,
+        player.player_row,
+        goblin.goblin_column,
+        goblin.goblin_row
+    );
+}
+
+handle_player_input(player, map_data.dungeon, display_dungeon, advance_turn, is_goblin_visible);
 
 // Display
 function display_dungeon() {
@@ -51,6 +73,10 @@ function display_dungeon() {
             } else if (row === player.player_row && column === player.player_column) {
                 dungeon_display += "@";
 
+            } else if (row === goblin.goblin_row &&
+                column === goblin.goblin_column) {
+                dungeon_display += "g";
+
             } else if (map_data.dungeon[row][column] === "#") {
                 dungeon_display += '<span class="wall">#</span>';
 
@@ -69,26 +95,6 @@ function display_dungeon() {
 
     document.getElementById("dungeon").innerHTML = dungeon_display;
 }
-
-display_dungeon();
-
-
-    /*
-    console.log(
-        "Possible moves:",
-        JSON.stringify(find_possible_moves(
-            map_data.dungeon,
-            player.player_row,
-            player.player_column,
-            player.previous_row,
-            player.previous_column
-        ))
-    );
-    console.log(
-    "Adjacent traversible tiles:",
-    check_adjacency(map_data.dungeon, player.player_row, player.player_column)
-); */
-
 
 function is_wall_visible(dungeon, row, column) {
     for (let row_offset = -1; row_offset <= 1; row_offset++) {
