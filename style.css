@@ -11,6 +11,10 @@ body {
     color: #808080;
 }
 
+.remembered {
+    opacity: 0.45;
+}
+
 .door {
     color: rgb(185, 154, 114)
 }

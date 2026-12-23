@@ -10,6 +10,8 @@ import { has_line_of_sight } from "./LOS.js";
 
 let map_data = generate_whole_map();
 
+let memory_map = map_data.dungeon.map(row => row.map(() => null));
+
 let player = initialize_player(map_data.up_stair_pos);
 handle_player_input(player, map_data.dungeon, display_dungeon);
 
@@ -30,8 +32,21 @@ function display_dungeon() {
                 row
             );
 
+            if (visible) {
+                memory_map[row][column] = map_data.dungeon[row][column];
+            }
+
             if (!visible) {
-                dungeon_display += " ";
+
+                if (memory_map[row][column] === null) {
+                    dungeon_display += " ";
+                } else if (memory_map[row][column] === "#") {
+                    dungeon_display += '<span class="wall remembered">#</span>';
+
+                } else {
+                    dungeon_display += '<span class="remembered">' +
+                        memory_map[row][column] + '</span>';
+                }
 
             } else if (row === player.player_row && column === player.player_column) {
                 dungeon_display += "@";
