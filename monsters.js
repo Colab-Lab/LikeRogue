@@ -98,7 +98,16 @@ export class Goblin {
             
             this.turns_remaining--;
 
-        } else {
+        } else if (proposed_row >= 0 &&
+            proposed_row < dungeon.length &&
+            proposed_column >= 0 &&
+            proposed_column < dungeon[proposed_row].length &&
+            dungeon[proposed_row][proposed_column] === "+") {
+
+            dungeon[proposed_row][proposed_column] = ",";
+        }
+        
+        else {
             this.turns_remaining = 0;
             }
       

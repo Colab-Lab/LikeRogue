@@ -261,6 +261,40 @@ export function generate_whole_map(){
         dungeon[candidate[0]][candidate[1]] = "+";
     }
 
+    remove_adjacent_doors(dungeon);
+
+    function remove_adjacent_doors(dungeon) {
+    let directions = [
+        [0, 1],  // east
+        [1, 0]   // south
+    ];
+
+    for (let row = 0; row < dungeon.length; row++) {
+        for (let column = 0; column < dungeon[row].length; column++) {
+
+            for (let direction of directions) {
+                let adjacent_row = row + direction[0];
+                let adjacent_column = column + direction[1];
+
+                if (adjacent_row >= dungeon.length ||
+                    adjacent_column >= dungeon[adjacent_row].length) {
+                    continue;
+                }
+
+                if (dungeon[row][column] === "+" &&
+                    dungeon[adjacent_row][adjacent_column] === "+") {
+
+                    if (Math.random() < 0.5) {
+                        dungeon[row][column] = ".";
+                    } else {
+                        dungeon[adjacent_row][adjacent_column] = ".";
+                    }
+                }
+            }
+        }
+    }
+}
+
     return {
         dungeon: dungeon,
         up_stair_pos: up_stair_pos
