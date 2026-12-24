@@ -5,6 +5,8 @@ import { check_collision } from "./collision.js";
 export class Goblin {
     constructor(dungeon, player) {
 
+        this.player = player;
+
         let possible_positions = [];
 
         for (let row = 0; row < dungeon.length; row++) {
@@ -85,7 +87,9 @@ export class Goblin {
         let proposed_row = this.goblin_row + this.current_direction[0];
         let proposed_column = this.goblin_column + this.current_direction[1];
 
-        if (check_collision(dungeon, proposed_row, proposed_column)) {
+        if (check_collision(dungeon, proposed_row, proposed_column) &&
+        (proposed_row !== this.player.player_row ||
+        proposed_column !== this.player.player_column)) {
             this.previous_row = this.goblin_row;
             this.previous_column = this.goblin_column;
 

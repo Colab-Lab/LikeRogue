@@ -38,7 +38,7 @@ function is_goblin_visible() {
     );
 }
 
-handle_player_input(player, map_data.dungeon, display_dungeon, advance_turn, is_goblin_visible);
+handle_player_input(player, map_data.dungeon, display_dungeon, advance_turn, is_goblin_visible, goblin);
 
 // Display
 function display_dungeon() {
