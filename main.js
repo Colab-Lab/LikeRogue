@@ -14,6 +14,9 @@ import { Goblin } from "./monsters.js";
 
 let map_data = generate_whole_map();
 
+const viewport_columns = 75;
+const viewport_rows = 45;
+
 let memory_map = map_data.dungeon.map(row => row.map(() => null));
 
 let player = initialize_player(map_data.up_stair_pos);
@@ -42,10 +45,19 @@ function display_dungeon() {
 
     let dungeon_display = "";
 
-    for (let row = 0; row < map_data.dungeon.length; row++) {
+    let viewport_top_row = player.player_row - Math.floor(viewport_rows / 2);
+    let viewport_left_column = player.player_column - Math.floor(viewport_columns / 2);
 
-        for (let column = 0; column < map_data.dungeon[row].length; column++) {
+    for (let row = viewport_top_row; row < viewport_top_row + viewport_rows; row++) {
 
+        for (let column = viewport_left_column; column < viewport_left_column + viewport_columns; column++) {
+
+            if (row < 0 || row >= map_data.dungeon.length ||
+                column < 0 || column >= map_data.dungeon[0].length) {
+                dungeon_display += " ";
+                continue;
+            }
+            
             let visible = has_line_of_sight(
                 map_data.dungeon,
                 player.player_column,
@@ -60,7 +72,8 @@ function display_dungeon() {
 
             if (!visible) {
 
-                if (memory_map[row][column] === null) {
+                if (memory_map[row][column] === null ||
+                    memory_map[row][column] === ".") {
                     dungeon_display += " ";
                 } else if (memory_map[row][column] === "#") {
                     dungeon_display += '<span class="wall remembered">#</span>';
