@@ -22,15 +22,17 @@ submit_action("player", "test_action", 2);
 submit_action("goblin", "test_action", 3);
 submit_action("test_actor", "test_action", 2);
 
+/*
 let completed_actions = advance_time();
 console.log("Completed:", completed_actions);
-console.log("Still pending:", get_pending_actions());
+console.log("Still pending:", JSON.stringify(get_pending_actions()));
 completed_actions = advance_time();
 console.log("Completed:", completed_actions);
-console.log("Still pending:", get_pending_actions());
+console.log("Still pending:", JSON.stringify(get_pending_actions()));
 completed_actions = advance_time();
 console.log("Completed:", completed_actions);
-console.log("Still pending:", get_pending_actions());
+console.log("Still pending:", JSON.stringify(get_pending_actions()));
+*/
 
 let map_data = generate_whole_map();
 
