@@ -10,6 +10,8 @@ import { has_line_of_sight } from "./LOS.js";
 
 import { Goblin } from "./monsters.js";
 
+import { advance_time, submit_action } from "./scheduler.js";
+
 //import { find_possible_moves } from "./collision.js";
 
 let map_data = generate_whole_map();
