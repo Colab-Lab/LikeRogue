@@ -10,9 +10,27 @@ import { has_line_of_sight } from "./LOS.js";
 
 import { Goblin } from "./monsters.js";
 
-import { advance_time, submit_action } from "./scheduler.js";
+import { advance_time, submit_action, get_pending_actions } from "./scheduler.js";
 
 //import { find_possible_moves } from "./collision.js";
+
+console.log("MAIN.JS IS EXECUTING");
+
+//Testing
+
+submit_action("player", "test_action", 2);
+submit_action("goblin", "test_action", 3);
+submit_action("test_actor", "test_action", 2);
+
+let completed_actions = advance_time();
+console.log("Completed:", completed_actions);
+console.log("Still pending:", get_pending_actions());
+completed_actions = advance_time();
+console.log("Completed:", completed_actions);
+console.log("Still pending:", get_pending_actions());
+completed_actions = advance_time();
+console.log("Completed:", completed_actions);
+console.log("Still pending:", get_pending_actions());
 
 let map_data = generate_whole_map();
 

@@ -45,8 +45,10 @@ export function generate_whole_map(){
         let center_room_row = Math.floor(Math.random() * range_y) + minimum_room_row;
         let center_room_column = Math.floor(Math.random() * range_x) + minimum_room_column;
 
+        /*
         console.log("Center room row:", center_room_row);
         console.log("Center room column:", center_room_column);
+        */
 
         let top_room_row = center_room_row - Math.floor(room_height / 2);
         let bottom_room_row = center_room_row + Math.floor(room_height / 2);
@@ -109,10 +111,10 @@ export function generate_whole_map(){
         }
     }
 
-    //print the floor coordinates
+    /* print the floor coordinates
     for (let index = 0; index < floor_coordinates.length; index++) {
         console.log(floor_coordinates[index][0], floor_coordinates[index][1]);
-    }
+    } */
 
     let random_up_stair_index = Math.floor(Math.random() * floor_coordinates.length);
     let up_stair_pos = floor_coordinates[random_up_stair_index];

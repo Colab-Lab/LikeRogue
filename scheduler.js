@@ -2,6 +2,10 @@ let global_time = 0;
 
 const instant = 1;
 
+export function get_pending_actions() {
+    return pending_actions;
+}
+
 export function advance_time() {
     global_time += instant;
 
