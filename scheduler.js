@@ -2,17 +2,30 @@ let global_time = 0;
 
 const instant = 1;
 
-function advance_time(interval = instant) {
-    global_time += interval;
-    
-    for (const action of pending_actions) {
-    action.remaining_duration -= interval;
-}
+export function advance_time() {
+    global_time += instant;
+
+    let completed_actions = [];
+
+    for (let i = 0; i < pending_actions.length;) {
+        const action = pending_actions[i];
+
+        action.remaining_duration -= instant;
+
+        if (action.remaining_duration <= 0) {
+            completed_actions.push(action);
+            pending_actions.splice(i, 1);
+        } else {
+            i++;
+        }
+    }
+
+    return completed_actions;
 }
 
 let pending_actions = [];
 
-function submit_action(entity_id, action_type, duration) {
+export function submit_action(entity_id, action_type, duration) {
     const action = {
         entity_id: entity_id,
         action_type: action_type,
