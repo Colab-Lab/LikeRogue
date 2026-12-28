@@ -29,10 +29,11 @@ export function advance_time() {
 
 let pending_actions = [];
 
-export function submit_action(entity_id, action_type, duration) {
+export function submit_action(entity_id, action_type, duration, action_data) {
     const action = {
         entity_id: entity_id,
         action_type: action_type,
+        action_data: action_data,
         duration: duration,
         remaining_duration: duration
     };

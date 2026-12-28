@@ -2,6 +2,8 @@
 
 import { check_collision, check_automove_geometry, find_orthogonal_moves, find_forward_tiles } from "./collision.js";
 
+import { submit_action } from "./scheduler.js";
+
 let shift_held = false;
 
 export function initialize_player(up_stair_pos) {
@@ -212,7 +214,7 @@ function player_action(player, dungeon, proposed_row, proposed_column, display_d
 
         dungeon[proposed_row][proposed_column] = ",";
         advance_turn();
-        return false;
+        return walking_step(player, dungeon, proposed_row, proposed_column, advance_turn, goblin);
     }
     
     let valid_destination = check_collision(dungeon, proposed_row, proposed_column) &&
@@ -220,7 +222,17 @@ function player_action(player, dungeon, proposed_row, proposed_column, display_d
     (proposed_row !== goblin.goblin_row ||
     proposed_column !== goblin.goblin_column));
 
+    const action_data = {
+        source_row: player.player_row,
+        source_column: player.player_column,
+        destination_row: proposed_row,
+        destination_column: proposed_column
+    };
+
     if (valid_destination) {
+
+        submit_action("player", "walking_step", 2, action_data);
+
         player.previous_row = player.player_row;
         player.previous_column = player.player_column;
 
@@ -230,6 +242,26 @@ function player_action(player, dungeon, proposed_row, proposed_column, display_d
         advance_turn();
         return true;
     }
+    return false;
+}
+
+function walking_step(player, dungeon, proposed_row, proposed_column, advance_turn, goblin) {
+
+    let valid_destination = check_collision(dungeon, proposed_row, proposed_column) &&
+    (!goblin ||
+    (proposed_row !== goblin.goblin_row ||
+    proposed_column !== goblin.goblin_column));
+
+    if (valid_destination) {
+        player.previous_row = player.player_row;
+        player.previous_column = player.player_column;
+        player.player_row = proposed_row;
+        player.player_column = proposed_column;
+
+        advance_turn();
+        return true;
+    }
+
     return false;
 }
 
