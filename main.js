@@ -12,9 +12,10 @@ import { Goblin } from "./monsters.js";
 
 import { advance_time, submit_action, get_pending_actions } from "./scheduler.js";
 
+import { display_message } from "./messages.js";
+
 //import { find_possible_moves } from "./collision.js";
 
-console.log("MAIN.JS IS EXECUTING");
 
 //Testing
 
