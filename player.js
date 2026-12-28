@@ -48,7 +48,7 @@ export function handle_player_input(player, dungeon, display_dungeon, advance_tu
                     console.log("Automove initiated");                   
                     automove(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, is_goblin_visible);
                 } else {
-                    move_player(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, goblin);
+                    player_action(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, goblin);
                 }
                 break;
             }
@@ -68,7 +68,7 @@ export function handle_player_input(player, dungeon, display_dungeon, advance_tu
                 } else if (event.shiftKey && !is_goblin_visible()) {
                     automove(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, is_goblin_visible);
                 } else {
-                    move_player(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, goblin);
+                    player_action(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, goblin);
                 }
                 break;
             }
@@ -87,7 +87,7 @@ export function handle_player_input(player, dungeon, display_dungeon, advance_tu
                 } else if (event.shiftKey && !is_goblin_visible()) {
                     automove(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, is_goblin_visible);
                 } else {
-                    move_player(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, goblin);
+                    player_action(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, goblin);
                 }
                 break;
             }
@@ -107,7 +107,7 @@ export function handle_player_input(player, dungeon, display_dungeon, advance_tu
                 } else if (event.shiftKey && !is_goblin_visible()) {
                     automove(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, is_goblin_visible);
                 } else {
-                    move_player(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, goblin);
+                    player_action(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, goblin);
                 }
                 break;
             }
@@ -127,7 +127,7 @@ export function handle_player_input(player, dungeon, display_dungeon, advance_tu
                 } else if (event.shiftKey && !is_goblin_visible()) {
                     automove(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, is_goblin_visible);
                 } else {
-                    move_player(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, goblin);
+                    player_action(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, goblin);
                 }
                 break;
             }
@@ -147,7 +147,7 @@ export function handle_player_input(player, dungeon, display_dungeon, advance_tu
                 } else if (event.shiftKey && !is_goblin_visible()) {
                     automove(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, is_goblin_visible);
                 } else {
-                    move_player(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, goblin);
+                    player_action(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, goblin);
                 }
                 break;
             }
@@ -167,7 +167,7 @@ export function handle_player_input(player, dungeon, display_dungeon, advance_tu
                 } else if (event.shiftKey && !is_goblin_visible()) {
                     automove(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, is_goblin_visible);
                 } else {
-                    move_player(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, goblin);
+                    player_action(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, goblin);
                 }
                 break;
             }
@@ -187,7 +187,7 @@ export function handle_player_input(player, dungeon, display_dungeon, advance_tu
                 } else if (event.shiftKey && !is_goblin_visible()) {
                     automove(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, is_goblin_visible);
                 } else {
-                    move_player(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, goblin);
+                    player_action(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, goblin);
                 }
                 break;
 }
@@ -202,7 +202,7 @@ export function handle_player_input(player, dungeon, display_dungeon, advance_tu
 
 }
 
-function move_player(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, goblin) {
+function player_action(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn, goblin) {
     
     if (proposed_row >= 0 &&
         proposed_row < dungeon.length &&
@@ -255,7 +255,7 @@ function automove(player, dungeon, proposed_row, proposed_column, display_dungeo
 
     let previous_forward_count = initial_forward_count;
 
-    if (!move_player(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn)) {
+    if (!player_action(player, dungeon, proposed_row, proposed_column, display_dungeon, advance_turn)) {
         return;
     }
 
@@ -293,7 +293,7 @@ function automove(player, dungeon, proposed_row, proposed_column, display_dungeo
             let next_row = player.player_row + direction_row;
             let next_column = player.player_column + direction_column;
 
-            if (move_player(player, dungeon, next_row, next_column, display_dungeon, advance_turn)) {
+            if (player_action(player, dungeon, next_row, next_column, display_dungeon, advance_turn)) {
                 setTimeout(continue_automove, 25);
             }
 
@@ -356,7 +356,7 @@ function automove(player, dungeon, proposed_row, proposed_column, display_dungeo
             }
 
             // Enter the corner and continue automoving.
-            if (move_player(
+            if (player_action(
                 player,
                 dungeon,
                 forward_center_row,
@@ -395,7 +395,7 @@ function automove(player, dungeon, proposed_row, proposed_column, display_dungeo
 
         // Continue straight if the tile ahead is traversible.
         if (check_collision(dungeon, next_row, next_column)) {
-            if (move_player(player, dungeon, next_row, next_column, display_dungeon, advance_turn)) {
+            if (player_action(player, dungeon, next_row, next_column, display_dungeon, advance_turn)) {
                 setTimeout(continue_automove, 25);
             }
 
@@ -440,7 +440,7 @@ function automove(player, dungeon, proposed_row, proposed_column, display_dungeo
         direction_row = next_row - player.player_row;
         direction_column = next_column - player.player_column;
 
-        if (move_player(player, dungeon, next_row, next_column, display_dungeon, advance_turn)) {
+        if (player_action(player, dungeon, next_row, next_column, display_dungeon, advance_turn)) {
             setTimeout(continue_automove, 25);
         }
     }
